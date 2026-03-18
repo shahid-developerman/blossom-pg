@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blossom Co Live | Tenant Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="PG.CSS">
+
+<style>
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#0f4c75,#1b6ca8);
+  font-family:Segoe UI;
+}
+
+.containers{
+  display:flex;
+  height:100vh;
+}
+
+.lefts{
+  flex:1;
+  color:white;
+  padding:200px 120px;
+}
+
+.rights{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.login-card{
+  width:360px;
+  background:white;
+  padding:35px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+#logbtn{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  background:#20c997;
+  border:none;
+  color:white;
+  border-radius:25px;
+  cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="containers">
+
+<!-- LEFT -->
+<div class="lefts">
+<h1>BLOSSOM MANAGEMENT</h1>
+<h2>Tenant Portal</h2>
+<p>Manage tenants, rooms, payments and reports.</p>
+</div>
+
+<!-- RIGHT -->
+<div class="rights">
+
+<div class="login-card" id="loginCard">
+
+<form id="myform">
+
+<h3>Tenant Login</h3>
+
+<label>Select Location</label>
+<select id="location">
+<option value="">Select Location</option>
+<option value="Delhi">Delhi</option>
+<option value="Gurgaon">Gurgaon</option>
+<option value="Noida">Noida</option>
+</select>
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter Email">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter Password">
+
+<button type="submit" id="logbtn">Login</button>
+
+<p id="message"></p>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="login.js"></script>
+
+</body>
+</html>

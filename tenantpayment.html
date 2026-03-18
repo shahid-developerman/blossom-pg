@@ -1,0 +1,388 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Center</title>
+  <link rel="stylesheet" href="payments.css">
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial;
+  display: flex;
+}
+
+.sidebar {
+  width: 220px;
+  background: #0f172a;
+  color: white;
+  height: 100vh;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.sidebar li:hover {
+  color: #38bdf8;
+}
+.main {
+  flex: 1;
+  padding: 40px;
+  background: #f1f5f9;
+}
+
+.filters button {
+  margin-right: 10px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #e2e8f0;
+}
+
+.summary {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 200px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.payment-card {
+  background: white;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>BLOSSOM</h2>
+  <ul>
+    <li><a href="tenantdash.html">Dashboard</a></li>
+    <li><a href="tenantpayment.html">Payments</a></li>
+    <li><a href="tenantcomplain.html">Complaints</a></li>
+    <li><a href="tenantroom.html">My Room</a></li>
+    <li><a href="PG.HTML">Logout</a></li>
+  </ul>
+</div>
+
+<div class="main">
+  <h1>Payment Center</h1>
+
+  <div class="filters">
+    <button onclick="filterPayments('All')">All</button>
+    <button onclick="filterPayments('Pending')">Pending</button>
+    <button onclick="filterPayments('Paid')">Paid</button>
+  </div>
+
+  <div class="summary">
+    <div class="card">
+      <h3>Total Paid</h3>
+      <p id="totalPaid">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Pending</h3>
+      <p id="totalPending">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>This Month</h3>
+      <p id="thisMonth">₹0</p>
+    </div>
+  </div>
+
+  <div id="paymentList"></div>
+</div>
+
+<script src="payments.js"></script>
+<script>
+    const tenantId = 1;
+let allPayments = [];
+
+fetch(`http://localhost:5000/payments/${tenantId}`)
+  .then(res => res.json())
+  .then(data => {
+    allPayments = data;
+    calculateSummary(data);
+    displayPayments(data);
+  });
+
+function calculateSummary(payments) {
+  let totalPaid = 0;
+  let totalPending = 0;
+
+  payments.forEach(p => {
+    if (p.status === "Paid") {
+      totalPaid += p.amount;
+    } else {
+      totalPending += p.amount;
+    }
+  });
+
+  document.getElementById("totalPaid").innerText = "₹" + totalPaid;
+  document.getElementById("totalPending").innerText = "₹" + totalPending;
+
+  const currentMonth = new Date().toLocaleString('default', { month: 'long' });
+  const thisMonthPayment = payments.find(p => p.month === currentMonth);
+
+  document.getElementById("thisMonth").innerText =
+    thisMonthPayment ? "₹" + thisMonthPayment.amount : "₹0";
+}
+
+function displayPayments(payments) {
+  const list = document.getElementById("paymentList");
+  list.innerHTML = "";
+
+  payments.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "payment-card";
+    div.innerHTML = `
+      <div>
+        <strong>${p.month}</strong><br>
+        ${p.date ? "Paid on: " + p.date : "Not Paid Yet"}
+      </div>
+      <div>
+        ₹${p.amount} <br>
+        <span>${p.status}</span>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function filterPayments(type) {
+  if (type === "All") {
+    displayPayments(allPayments);
+  } else {
+    const filtered = allPayments.filter(p => p.status === type);
+    displayPayments(filtered);
+  }
+}
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tenant Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+ 
+     * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f6f7fb;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 100vh;
+}
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #14b8a6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.logout {
+  margin-top: 30px;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+.highlight {
+  color: #f97316;
+}
+
+.payment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.filters button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #14b8a6;
+  background: white;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.filters button.active {
+  background: #14b8a6;
+  color: white;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.card.warning {
+  border-left: 5px solid #f97316;
+}
+
+.amount {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+    <div class="logo">
+      <div class="avatar">BL</div>
+      <div>
+        <h3>BLOSSOM</h3>
+        <small>Tenant Portal</small>
+      </div>
+    </div>
+
+
+      <nav>
+        <a href="tenantdash.html">🏠 Dashboard</a>
+        <a  class="active" href="tenantpayment.html">💳 Payments</a>
+        <a href="tenantcomplain.html">🛠 Complaints</a>
+        <a href="tenantroom.html">🚪 My Room</a>
+        <a href="PG.HTML">↩ Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h2>Welcome, <span class="highlight">Anand Praful</span></h2>
+
+      <section class="payment-header">
+        <h3>💳 Payment Center</h3>
+
+        <div class="filters">
+          <button class="active">All</button>
+          <button>Pending</button>
+          <button>Paid</button>
+        </div>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h4>Total Paid</h4>
+          <p class="amount">₹15,000</p>
+          <span>3 months</span>
+        </div>
+
+        <div class="card warning">
+          <h4>Pending</h4>
+          <p class="amount">₹5,000</p>
+          <span>0 due</span>
+        </div>
+
+        <div class="card">
+          <h4>This Month</h4>
+          <p class="amount">₹0</p>
+          <span>Monthly rent</span>
+        </div>
+
+        <div class="card">
+          <h4>Next Due</h4>
+          <p class="amount">N/A</p>
+          <span>Due date</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const buttons = document.querySelectorAll(".filters button");
+
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+  </script>
+</body>
+</html>

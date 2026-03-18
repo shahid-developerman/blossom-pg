@@ -1,0 +1,415 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Maintenance Requests</title>
+  <link rel="stylesheet" href="complaints.css">
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial;
+  display: flex;
+}
+
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #14b8a6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.logout {
+  margin-top: 30px;
+}
+.main {
+  flex: 1;
+  padding: 40px;
+  background: #f1f5f9;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header button {
+  padding: 8px 15px;
+  background: teal;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.empty {
+  margin-top: 60px;
+  text-align: center;
+  color: gray;
+}
+
+.complaint-card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.status {
+  font-weight: bold;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  margin: 100px auto;
+  border-radius: 10px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>BLOSSOM</h2>
+ <nav>
+        <a class="active" href="tenantdash.html">🏠 Dashboard</a>
+        <a href="tenantpayment.html">💳 Payments</a>
+        <a href="tenantcomplain.html">🛠 Complaints</a>
+        <a href="tenantroom.html">🚪 My Room</a>
+        <a href="PG.HTML">↩ Logout</a>
+      </nav>
+</div>
+
+<div class="main">
+  <div class="header">
+    <h1>Maintenance Requests</h1>
+    <button onclick="openForm()">+ New Request</button>
+  </div>
+
+  <div id="emptyState" class="empty">
+    <h3>No Requests Yet</h3>
+    <p>Your maintenance requests will appear here</p>
+    <button onclick="openForm()">Submit Your First Request</button>
+  </div>
+
+  <div id="complaintList"></div>
+</div>
+
+<!- Modal Form -->
+<!-- <div id="modal" class="modal">
+  <div class="modal-content">
+    <h3>Submit Complaint</h3>
+    <input type="text" id="title" placeholder="Issue Title">
+    <textarea id="description" placeholder="Describe issue"></textarea>
+    <button onclick="submitComplaint()">Submit</button>
+    <button onclick="closeForm()">Cancel</button>
+  </div>
+</div>
+
+<script src="complaints.js"></script>
+<script>
+    const tenantId = 1;
+const list = document.getElementById("complaintList");
+const emptyState = document.getElementById("emptyState");
+
+function loadComplaints() {
+  fetch(`http://localhost:5000/complaints/${tenantId}`)
+    .then(res => res.json())
+    .then(data => {
+      list.innerHTML = "";
+
+      if (data.length === 0) {
+        emptyState.style.display = "block";
+      } else {
+        emptyState.style.display = "none";
+
+        data.forEach(c => {
+          const div = document.createElement("div");
+          div.className = "complaint-card";
+          div.innerHTML = `
+            <div>
+              <strong>${c.title}</strong><br>
+              ${c.description}<br>
+              <small>${c.date}</small>
+            </div>
+            <div class="status">${c.status}</div>
+          `;
+          list.appendChild(div);
+        });
+      }
+    });
+}
+
+function openForm() {
+  document.getElementById("modal").style.display = "block";
+}
+
+function closeForm() {
+  document.getElementById("modal").style.display = "none";
+}
+
+function submitComplaint() {
+  const title = document.getElementById("title").value;
+  const description = document.getElementById("description").value;
+
+  fetch("http://localhost:5000/complaints", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tenantId,
+      title,
+      description
+    })
+  })
+    .then(res => res.json())
+    .then(() => {
+      closeForm();
+      loadComplaints();
+    });
+}
+
+loadComplaints();
+</script>
+</body>
+</html> --> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maintenance Requests</title>
+  <!-- <link rel="stylesheet" href="style.css" /> -->
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f6f7fb;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #14b8a6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.logout {
+  margin-top: 30px;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.content h2 span {
+  color: #f97316;
+}
+
+.header {
+  margin-top: 30px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.header p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.btn {
+  background: #14b8a6;
+  border: none;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn.secondary {
+  margin-top: 20px;
+}
+
+/* Empty State */
+.empty-state {
+  margin-top: 80px;
+  background: #fff;
+  padding: 60px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.sparkle {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.empty-state h4 {
+  margin: 10px 0;
+}
+
+.empty-state p {
+  color: #64748b;
+}
+  </style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="avatar">BL</div>
+      <div>
+        <h3>BLOSSOM</h3>
+        <small>Tenant Portal</small>
+      </div>
+    </div>
+
+     <nav>
+        <a href="tenantdash.html">🏠 Dashboard</a>
+        <a href="tenantpayment.html">💳 Payments</a>
+        <a  class="active" href="tenantcomplain.html">🛠 Complaints</a>
+        <a href="tenantroom.html">🚪 My Room</a>
+        <a href="PG.HTML">↩ Logout</a>
+      </nav>
+
+  </aside>
+
+  <!-- Main -->
+  <main class="content">
+
+    <h2>Welcome, <span>Anand Praful</span></h2>
+
+    <div class="header">
+      <div>
+        <h3>🛠 Maintenance Requests</h3>
+        <p>Submit and track maintenance requests for your room.</p>
+      </div>
+      <button class="btn">+ New Request</button>
+    </div>
+
+    <div class="empty-state">
+      <div class="sparkle">✨</div>
+      <h4>No Requests Yet</h4>
+      <p>Your maintenance requests will appear here</p>
+      <button class="btn secondary">Submit Your First Request</button>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+<style>
+ 
+</style>
+</body>
+</html>

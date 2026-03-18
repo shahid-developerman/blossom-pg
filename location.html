@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>location</title>
+     <link rel="stylesheet" href="PG.CSS" />
+</head>
+<body>
+     <header class="navbar">
+    <div class="logo">
+      <span>BL</span>
+      <div>
+         <div>Blossom Management</div>
+     <p>&nbsp;Multi-PG &nbsp; Tenants &nbsp; Payments</p> 
+      </div>
+      
+    </div>
+
+    <nav>
+      <a href="PG.HTML">Home</a>
+      <a href="location.html">Locations</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+  <button class="login-btn">
+      <div>
+        <!-- <a href="Login.html">Login / Access</a> -->
+         <button id="login" onclick="mylogin()">LOGIN</button>
+      </div>
+    </button>
+  </header>
+
+ <script>
+    let mylog=document.getElementById("login")
+    function mylogin(){
+      mylog.innerHTML='<a href="admin.html">ADMIN</a> <br> <a href="tenant.html">TENANT</a>';
+    }
+
+    // mylog.innerHTML.style.paddingTop="30px";
+  
+   </script>
+   
+  </body>
+</html>

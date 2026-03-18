@@ -1,0 +1,395 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>My Room</title>
+  <link rel="stylesheet" href="myroom.css">
+  <style>
+    body {
+  margin: 0;
+  font-family: Arial;
+  display: flex;
+  background: #f1f5f9;
+}
+
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #14b8a6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.logout {
+  margin-top: 30px;
+}
+
+.main {
+  flex: 1;
+  padding: 40px;
+}
+
+.layout-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 250px);
+  gap: 20px;
+}
+
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.info-card h4 {
+  color: gray;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  font-size: 18px;
+  font-weight: bold;
+}
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>BLOSSOM</h2>
+     <nav>
+        <a class="active" href="tenantdash.html">🏠 Dashboard</a>
+        <a href="tenantpayment.html">💳 Payments</a>
+        <a href="tenantcomplain.html">🛠 Complaints</a>
+        <a href="tenantroom.html">🚪 My Room</a>
+        <a href="PG.HTML">↩ Logout</a>
+      </nav>
+</div>
+
+<div class="main">
+  <h1>Your Room</h1>
+
+  <div class="layout-card">
+    <h2 id="layoutName">Loading...</h2>
+  </div>
+
+  <div class="room-grid">
+    <div class="info-card">
+      <h4>ROOM NUMBER</h4>
+      <p id="roomNumber">N/A</p>
+    </div>
+
+    <div class="info-card">
+      <h4>ROOM TYPE</h4>
+      <p id="roomType">N/A</p>
+    </div>
+
+    <div class="info-card">
+      <h4>MONTHLY RENT</h4>
+      <p id="monthlyRent">₹N/A</p>
+    </div>
+
+    <div class="info-card">
+      <h4>MOVE-IN DATE</h4>
+      <p id="moveInDate">N/A</p>
+    </div>
+  </div>
+</div>
+
+<script src="myroom.js"></script>
+<script>
+    const tenantId = 1;
+
+fetch(`http://localhost:5000/room/${tenantId}`)
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("layoutName").innerText = data.layout;
+    document.getElementById("roomNumber").innerText = data.roomNumber;
+    document.getElementById("roomType").innerText = data.roomType;
+    document.getElementById("monthlyRent").innerText = "₹" + data.monthlyRent;
+    document.getElementById("moveInDate").innerText = data.moveInDate;
+  })
+  .catch(() => {
+    document.getElementById("layoutName").innerText = "Room Not Assigned";
+  });
+</script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Room</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f6f7fb;
+}
+
+/* Layout */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.avatar {
+  background: #14b8a6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px;
+  color: #cbd5f5;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.logout {
+  margin-top: 30px;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+.content span {
+  color: #f97316;
+}
+
+.section-title {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Room Header */
+.room-header {
+  margin-top: 20px;
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* Cards */
+.room-cards {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.card small {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #14b8a6;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px;
+  left: 25px;
+  transition: 0.3s;
+}
+
+.switch input:not(:checked) + .slider {
+  background: #cbd5f5;
+}
+
+.switch input:not(:checked) + .slider::before {
+  left: 3px;
+}
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="avatar">BL</div>
+      <div>
+        <h3>BLOSSOM</h3>
+        <small>Tenant Portal</small>
+      </div>
+    </div>
+
+    
+      <nav>
+        <a href="tenantdash.html">🏠 Dashboard</a>
+        <a href="tenantpayment.html">💳 Payments</a>
+        <a href="tenantcomplain.html">🛠 Complaints</a>
+        <a  class="active" href="tenantroom.html">🚪 My Room</a>
+        <a href="PG.HTML">↩ Logout</a>
+      </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <h2>Welcome, <span>Anand Praful</span></h2>
+
+    <div class="section-title">
+      <h3>🏳️‍🌈 Your Room</h3>
+      <span class="muted">Room details and information</span>
+    </div>
+
+    <div class="room-header">
+      <h4>Blossom BTM Layout</h4>
+
+      <label class="switch">
+        <input type="checkbox" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="room-cards">
+      <div class="card">
+        <small>🛏 ROOM NUMBER</small>
+        <p>N/A</p>
+      </div>
+
+      <div class="card">
+        <small>🏠 ROOM TYPE</small>
+        <p>N/A</p>
+      </div>
+
+      <div class="card">
+        <small>₹ MONTHLY RENT</small>
+        <p>₹ N/A</p>
+      </div>
+
+      <div class="card">
+        <small>📅 MOVE-IN DATE</small>
+        <p>N/A</p>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="rooms.js"></script>
+</body>
+</html>
